@@ -11,6 +11,8 @@ ExecStart=/var/opt/bass-tap/current/bass-tap
 Restart=always
 RestartSec=5
 LimitCORE=1
+# the SmartXbar plugin's threads run SCHED_FIFO 20 (/etc/smartx_config.txt); the limit outlives the drop to nobody
+LimitRTPRIO=20
 Nice=5
 
 [Install]

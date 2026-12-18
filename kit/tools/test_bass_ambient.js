@@ -101,7 +101,7 @@ function manager(o) {
     const b3 = new Bass({ signals: m3.signals, log, sock });
     b3.start();
     await wait(300);
-    ok(b3.state === 'no-music' && !m3.st.calls.some((c) => c[0] === 'connect'), 'no media source: nothing routed');
+    ok(b3.state === 'no-music' && b3.why === '275>1' && !m3.st.calls.some((c) => c[0] === 'connect'), 'no media source: nothing routed');
     await b3.stop();
 
     // no tool: the socket missing

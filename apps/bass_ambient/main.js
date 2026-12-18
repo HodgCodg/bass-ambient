@@ -464,6 +464,7 @@ mgu.run({
             const st = bass ? bass.state : 'off', base = BASS_STATES[st] || st;
             if (st === 'live') return base + Math.round(bass.level() * 100) + '%' + (bass.beat() ? '  *' : '');
             if (st === 'error') return base + bass.why.slice(0, 34);
+            if (st === 'no-music') return base + ' (' + bass.why.slice(0, 24) + ')';
             return base;
         }
         function drawAnimations(cv, t) {

@@ -147,7 +147,13 @@ class Bass extends EventEmitter {
             const now = await this._playing();
             if (this._ours && this._ours.source === now.src) return;
             if (this._ours) await this._unroute();
-            if (now.src == null) { this._set('no-music', 'nothing from the media sources on the speakers'); return; }
+            if (now.src == null) {
+                // which connections there are, as the car numbers them: the first test on a car shows where music runs
+                const raw = now.conns.map((c) => c.sourceID + '>' + c.sinkID).join(' ') || 'none';
+                if (raw !== this._rawSeen) { this._rawSeen = raw; this.log.info('bass: no media source on sinks ' + SPEAKERS.join('/') + '; connections ' + JSON.stringify(now.conns).slice(0, 400)); }
+                this._set('no-music', raw);
+                return;
+            }
             if (this._refused === now.src) return;           // this source was moved off the speakers once: not again
             this._set('routing', 'source ' + now.src + ' to sink ' + TAP_SINK);
             const r = await this._call('connect', { sourceID: now.src, sinkID: TAP_SINK });

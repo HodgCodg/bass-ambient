@@ -53,6 +53,7 @@ static const char *(*p_strerror)(int);
 #define SND_PCM_STREAM_CAPTURE 1
 #define SND_PCM_FORMAT_S16_LE 2
 #define SND_PCM_ACCESS_RW_INTERLEAVED 3
+#define SND_PCM_NONBLOCK 1
 
 static int load_alsa(char *why, size_t n) {
     void *h = dlopen("libasound.so.2", RTLD_NOW);
@@ -174,7 +175,7 @@ int main(void) {
         if (!alsa_ok) { char l[240]; snprintf(l, sizeof l, "E %s\n", why); send_all(l); sleep(2); continue; }
         if (!pcm) {
             if (time(NULL) < retry_at) { usleep(100000); continue; }
-            int e = p_open(&pcm, pcm_name, SND_PCM_STREAM_CAPTURE, 0);
+            int e = p_open(&pcm, pcm_name, SND_PCM_STREAM_CAPTURE, SND_PCM_NONBLOCK);   /* never stuck in a read: clients that left are seen */
             if (e >= 0) e = p_set_params(pcm, SND_PCM_FORMAT_S16_LE, SND_PCM_ACCESS_RW_INTERLEAVED, CH, RATE, 1, 100000);
             if (e < 0) {
                 char l[240]; snprintf(l, sizeof l, "E open %s: %s\n", pcm_name, p_strerror(e));
@@ -187,6 +188,7 @@ int main(void) {
             fprintf(stderr, "bass-tap: capturing\n");
         }
         long n = p_readi(pcm, buf, BLOCK);
+        if (n == -EAGAIN) { usleep(5000); continue; }
         if (n < 0) {
             int e = p_recover(pcm, (int)n, 1);
             if (e < 0) {
