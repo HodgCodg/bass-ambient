@@ -1,11 +1,11 @@
 'use strict';
-// Ambient config's high beam strobe and light show (apps/ambient_config/strobe.js) against a fake car: FLM01 headlight
+// Ambient config's high beam strobe and light show (apps/bass_ambient/strobe.js) against a fake car: FLM01 headlight
 // units (0x43 / 0x44, as on a car: 22 D667, 31 01 3000), FLE ones (high beam learned), and the body controller of each
 // kind (BDC: 22 4500 / 2F 4501, BDC_G05: 22 E3B9 / 2F E3B5). Which one it is (reads only), the exact requests, the first
 // flash checked, the session kept with 3E 00, and the lamps handed back however it ends.
 //   node kit/tools/test_ambient_strobe.js
 const path = require('path');
-const { Strobe, MAX_MS, gateChecks, gateWhy } = require(path.join(__dirname, '..', '..', 'apps', 'ambient_config', 'strobe'));
+const { Strobe, MAX_MS, gateChecks, gateWhy } = require(path.join(__dirname, '..', '..', 'apps', 'bass_ambient', 'strobe'));
 
 let fails = 0, checks = 0;
 const ok = (c, msg) => { checks++; if (!c) { fails++; console.log('FAIL ' + msg); } };
@@ -600,7 +600,7 @@ const writes = (diag, a) => diag.sent.filter((x) => x.indexOf(hex([a]) + ' 31 01
     }
     // the Strobe tab's police line and its three double flashes (main.js policeLook, at ~200 ms a request)
     {
-        const src = require('fs').readFileSync(require('path').join(__dirname, '../../apps/ambient_config/main.js'), 'utf8');
+        const src = require('fs').readFileSync(require('path').join(__dirname, '../../apps/bass_ambient/main.js'), 'utf8');
         const policeLook = new Function(src.slice(src.indexOf('const REQ_MS'), src.indexOf('/* The strobe\'s options')) + '; return policeLook;')();
         ok(policeLook(2, 60, 'lbr') === 'On 60 · dark 140 · on 60 ms a side, then 340 ms dark', 'Sharp: ' + policeLook(2, 60, 'lbr'));
         ok(policeLook(2, 100, 'lbr') === 'On 100 · dark 100 · on 100 ms a side, then 300 ms dark', 'Even: ' + policeLook(2, 100, 'lbr'));

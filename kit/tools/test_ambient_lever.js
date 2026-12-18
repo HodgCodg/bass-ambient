@@ -1,9 +1,9 @@
 'use strict';
-/* apps/ambient_config/lever.js: three quick flasher pulls count once; one or two do not, nor the high beam held, a set
+/* apps/bass_ambient/lever.js: three quick flasher pulls count once; one or two do not, nor the high beam held, a set
  * that starts too soon after the beam was on, pulls too far apart, or a set in the pause after one. */
 const assert = require('assert');
 const path = require('path');
-const { Lever, beamOf, ARM_MS, PULSE_MS, GAP_MS, COOL_MS, HOLD_MS } = require(path.join(__dirname, '..', '..', 'apps', 'ambient_config', 'lever.js'));
+const { Lever, beamOf, ARM_MS, PULSE_MS, GAP_MS, COOL_MS, HOLD_MS } = require(path.join(__dirname, '..', '..', 'apps', 'bass_ambient', 'lever.js'));
 
 let n = 0;
 const ok = (c, m) => { assert(c, m); n++; console.log('ok   ' + m); };
@@ -62,7 +62,7 @@ ok(!l5.beam(true, 2100) && !l5.beam(false, 2200) && !three(l5, 2300)[2], 'just a
 l5.beam(false, 6000);
 ok(three(l5, 7100)[2], 'a while later: three pulls start it again');
 // the number of pulls (issue #304): 2 to 5 from the Strobe page's setting, else 3; changed while running
-const { pullsOf } = require(path.join(__dirname, '..', '..', 'apps', 'ambient_config', 'lever.js'));
+const { pullsOf } = require(path.join(__dirname, '..', '..', 'apps', 'bass_ambient', 'lever.js'));
 ok(pullsOf('2') === 2 && pullsOf(5) === 5 && pullsOf('1') === 3 && pullsOf('6') === 3 && pullsOf(undefined) === 3 && pullsOf('x') === 3 && pullsOf(2.5) === 3, 'the count: 2 to 5, else 3');
 const pulls = (lv, t, k) => { const r = []; for (let i = 0; i < k; i++) r.push(pull(lv, t + i * 700, 300)); return r; };
 const l6 = new Lever({ pulls: '2' });
@@ -73,11 +73,11 @@ l7.beam(false, 0);
 ok(pulls(l7, 1100, 5).join() === 'false,false,false,false,true', 'set to 5: three or four do nothing, the fifth makes the set');
 l7.pulls = 4; l7.beam(false, 10000);
 ok(pulls(l7, 11100, 4)[3] === true, 'changed to 4 while running: the fourth');
-const fs = require('fs'), main = fs.readFileSync(path.join(__dirname, '..', '..', 'apps', 'ambient_config', 'main.js'), 'utf8');
+const fs = require('fs'), main = fs.readFileSync(path.join(__dirname, '..', '..', 'apps', 'bass_ambient', 'main.js'), 'utf8');
 ok(/new Lever\(\{ pulls: settings\.get\('strobeLeverPulls'\), hold: settings\.get\('strobeLeverHold'\) \}\)/.test(main) && /key === 'strobeLeverPulls'\) lever\.pulls = pullsOf/.test(main), 'main.js: the setting at the start and on each change');
 ok(/'Lever start: flash the high beam ' \+ pulls \+ ' times quickly while parked to start it\. Hold the stalk on ' \+ holdS \+ ' to stop it\.'/.test(main), 'the Strobe page says how Lever start works');
 ok(/settings\.set\('strobeLeverHold'/.test(main) && /lever\.hold = holdOf\(settings\.get\('strobeLeverHold'\)\)/.test(main), 'the Strobe page sets the hold, and the lever follows it');
-const spec = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', 'apps', 'ambient_config', 'app.json'), 'utf8'));
+const spec = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', 'apps', 'bass_ambient', 'app.json'), 'utf8'));
 const st = spec.settings.find((x) => x.key === 'strobeLeverPulls');
 ok(st && st.default === '3' && st.options.map((o) => o[0]).join() === '2,3,4,5', 'the setting: 2 to 5, 3 by default');
 const sh = spec.settings.find((x) => x.key === 'strobeLeverHold');
