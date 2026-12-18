@@ -43,6 +43,14 @@
       "optional": false,
       "uninstallable": true,
       "mguHmi": ["ID7", "ID8"]
+    },
+    {
+      "id": "bass-tap",
+      "path": "native/bass-tap",
+      "title": "Bass tap",
+      "description": "Hears the bass of the music for Bass Ambient (the song-recognition audio port, read only while its Bass animation runs)",
+      "optional": true,
+      "mguHmi": ["ID7"]
     }
   ]
 }
