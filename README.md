@@ -1,3 +1,13 @@
+# Bass Ambient
+
+**This repository holds one app: [Bass Ambient](apps/bass_ambient/README.md)**, the cabin's ambient light pulsing with
+the bass of the music, plus its Store tool [`bass-tap`](native/bass-tap/basstap.c). It is a fork of
+[idrive7-apps](https://github.com/cauliflowermossgrape/idrive7-apps) by cauliflowermossgrape (MIT, see LICENSE); its
+Ambient config app is the base. The rest of this README is upstream's and describes apps that are not in this repository.
+Add this repository as a source in the MGU Store (iDrive 7).
+
+---
+
 **English** | [中文 (Chinese translation)](README.zh-CN.md) | [繁體中文](README.zh-TW.md) | [Русский (Russian translation)](README.ru.md) | [한국어 수정본](README.ko.md) | [Español](README.es.md)
 
 <h1 align="center">Idrive Custom Apps</h1>
